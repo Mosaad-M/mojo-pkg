@@ -112,3 +112,31 @@ jobs:
         run: pixi run test-index-live
         env:
           GITHUB_TOKEN: ${{ github.token }}
+
+  # Mojo 1.3.0 compatibility. The pinned tls commit above does not build on
+  # Mojo 1.3, so this job pins tls 1.14.1 (5e1474d) instead.
+  test-mojo-1-3:
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Clone tls 1.14.1 (builds on Mojo 1.3)
+        run: |
+          git clone https://github.com/Mosaad-M/tls.git ../tls_pure
+          git -C ../tls_pure checkout 5e1474d7c2a7b2934df7d9dac9b667b206a77edb
+
+      - name: Install pixi
+        uses: prefix-dev/setup-pixi@a0af7a228712d6121d37aba47adf55c1332c9c2e # v0.9.4
+        with:
+          locked: false
+
+      - name: Move the environment to Mojo 1.3 (pixi.lock pins 1.2)
+        run: pixi update mojo && pixi run mojo --version | grep -q "1\.3"
+
+      - name: Run all tests
+        run: pixi run test
+
+      - name: Build binary
+        run: pixi run build

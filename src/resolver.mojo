@@ -102,7 +102,7 @@ def semver_satisfies(version: String, constraint: String) raises -> Bool:
     An empty constraint matches every version."""
     if constraint.byte_length() == 0:
         return True
-    if constraint.find(",") >= 0:
+    if "," in constraint:
         for part in constraint.split(","):
             var comparator = trim_spaces(String(part))
             if comparator.byte_length() == 0:

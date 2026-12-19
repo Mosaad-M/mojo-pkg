@@ -11,7 +11,7 @@
 # system() wrapper copies and null-terminates the command explicitly.
 
 from std.ffi import external_call
-from std.memory import alloc
+from std.memory.alloc import unsafe_alloc
 from std.os import getenv
 from std.os.path import exists
 from std.subprocess import run
@@ -145,7 +145,7 @@ def fs_run(cmd: String) raises -> Int32:
     """Run a shell command via system(). Returns exit code."""
     var cb = cmd.as_bytes()
     var n = len(cb)
-    var buf = alloc[UInt8](n + 1)
+    var buf = unsafe_alloc[UInt8](n + 1)
     for i in range(n):
         buf[unsafe_offset=i] = cb[i]
     buf[unsafe_offset=n] = 0
