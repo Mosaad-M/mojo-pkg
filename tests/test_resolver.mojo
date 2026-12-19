@@ -135,9 +135,9 @@ def test_conflict_names_both_sources() raises:
         _ = resolve_offline(deps("requests", "=1.2.0", "json", "<2.0.0"), cache)
     except e:
         message = String(e)
-    assert_true(message.find("json") >= 0, "names the package: " + message)
-    assert_true(message.find("<2.0.0 (mojoproject.toml)") >= 0, "names manifest constraint: " + message)
-    assert_true(message.find(">=3.0.1 (requests 1.2.0)") >= 0, "names requests' constraint: " + message)
+    assert_true("json" in message, "names the package: " + message)
+    assert_true("<2.0.0 (mojoproject.toml)" in message, "names manifest constraint: " + message)
+    assert_true(">=3.0.1 (requests 1.2.0)" in message, "names requests' constraint: " + message)
     print("PASS: test_conflict_names_both_sources")
 
 

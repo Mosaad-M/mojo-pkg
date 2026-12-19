@@ -17,12 +17,12 @@ def assert_true(val: Bool, label: String) raises:
 
 
 def assert_contains(haystack: String, needle: String, label: String) raises:
-    if haystack.find(needle) < 0:
+    if needle not in haystack:
         raise Error("FAIL: " + label + " — expected '" + needle + "' in '" + haystack + "'")
 
 
 def assert_not_contains(haystack: String, needle: String, label: String) raises:
-    if haystack.find(needle) >= 0:
+    if needle in haystack:
         raise Error("FAIL: " + label + " — did not expect '" + needle + "' in '" + haystack + "'")
 
 

@@ -242,6 +242,6 @@ def registry_search(query: String, mut client: HttpClient) raises -> List[String
     for i in range(n):
         var pkg_name = all_pkgs.get_string(i)
         # Simple substring match
-        if query.byte_length() == 0 or pkg_name.find(query) >= 0:
+        if query.byte_length() == 0 or query in pkg_name:
             result.append(pkg_name)
     return result^

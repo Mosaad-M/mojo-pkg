@@ -199,7 +199,7 @@ def validate_cdep_source(source: String) raises:
                 + source
                 + "' (must be a basename — no path separators)"
             )
-    if source.find("..") >= 0:
+    if ".." in source:
         raise Error(
             "Invalid C dep source: '"
             + source

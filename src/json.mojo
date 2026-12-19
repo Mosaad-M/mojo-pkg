@@ -12,7 +12,7 @@
 # ============================================================================
 
 from std.memory.alloc import unsafe_alloc
-from std.memory.unsafe_pointer import Pointer
+from std.memory import Pointer
 
 
 # ============================================================================

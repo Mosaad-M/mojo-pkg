@@ -17,7 +17,7 @@ def assert_int_eq(a: Int, b: Int, label: String) raises:
 
 
 def assert_contains(haystack: String, needle: String, label: String) raises:
-    if haystack.find(needle) < 0:
+    if needle not in haystack:
         raise Error("FAIL: " + label + " — expected '" + needle + "' in output")
 
 
